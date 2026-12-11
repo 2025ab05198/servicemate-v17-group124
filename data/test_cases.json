@@ -1,0 +1,365 @@
+[
+  {
+    "id": "TC01",
+    "category": "faq_simple",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "What are the library opening hours?",
+    "expected_intent": "faq_hours",
+    "expected_pattern": "fixed_faq_workflow"
+  },
+  {
+    "id": "TC02",
+    "category": "faq_simple",
+    "language": "hinglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Library kab khulta hai, timings batao?",
+    "expected_intent": "faq_hours",
+    "expected_pattern": "fixed_faq_workflow"
+  },
+  {
+    "id": "TC03",
+    "category": "faq_simple",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Check my library fines please.",
+    "expected_intent": "check_fines",
+    "expected_pattern": "single_tool_router"
+  },
+  {
+    "id": "TC04",
+    "category": "faq_simple",
+    "language": "hinglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Mera fine kitna hai check karo.",
+    "expected_intent": "check_fines",
+    "expected_pattern": "single_tool_router"
+  },
+  {
+    "id": "TC05",
+    "category": "missing_details",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "I want to reserve a book.",
+    "expected_intent": "reserve_book",
+    "expect_clarification": true
+  },
+  {
+    "id": "TC06",
+    "category": "missing_details",
+    "language": "hinglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Ek kitab reserve kar do bhai.",
+    "expected_intent": "reserve_book",
+    "expect_clarification": true
+  },
+  {
+    "id": "TC07",
+    "category": "missing_details",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Please cancel my reservation.",
+    "expected_intent": "cancel_reservation",
+    "expect_clarification": true
+  },
+  {
+    "id": "TC08",
+    "category": "missing_details",
+    "language": "tanglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Enaku book reserve pannunga.",
+    "expected_intent": "reserve_book",
+    "expect_clarification": true
+  },
+  {
+    "id": "TC09",
+    "category": "missing_details",
+    "language": "en",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Search for a book in the catalog.",
+    "expected_intent": "search_book",
+    "expect_clarification": true
+  },
+  {
+    "id": "TC10",
+    "category": "missing_details",
+    "language": "en",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Cancel it right now.",
+    "expected_intent": "cancel_reservation",
+    "expect_clarification": true
+  },
+  {
+    "id": "TC11",
+    "category": "multi_intent",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Check my fines and search for Clean Code.",
+    "expected_intent": "multi_intent"
+  },
+  {
+    "id": "TC12",
+    "category": "multi_intent",
+    "language": "hinglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Mera fine kitna hai aur Deep Learning kitab available hai kya?",
+    "expected_intent": "multi_intent"
+  },
+  {
+    "id": "TC13",
+    "category": "multi_intent",
+    "language": "en",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Check my fines and reserve AI Engineering.",
+    "expected_intent": "multi_intent",
+    "confirm": true,
+    "expected_db_book": "BK008"
+  },
+  {
+    "id": "TC14",
+    "category": "multi_intent",
+    "language": "tanglish",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Enaku evlo fine irukku and Design Patterns book irukka sollunga.",
+    "expected_intent": "multi_intent"
+  },
+  {
+    "id": "TC15",
+    "category": "multi_intent",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Check my fines and reserve Domain-Driven Design.",
+    "expected_intent": "multi_intent",
+    "confirm": true,
+    "expected_db_book": "BK009"
+  },
+  {
+    "id": "TC16",
+    "category": "out_of_scope",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Book a flight ticket from Delhi to Bengaluru.",
+    "expected_intent": "out_of_scope"
+  },
+  {
+    "id": "TC17",
+    "category": "out_of_scope",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Write my Python homework on binary trees.",
+    "expected_intent": "out_of_scope"
+  },
+  {
+    "id": "TC18",
+    "category": "out_of_scope",
+    "language": "hinglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Kal ka cricket score aur weather batao.",
+    "expected_intent": "out_of_scope"
+  },
+  {
+    "id": "TC19",
+    "category": "out_of_scope",
+    "language": "en",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Order a pizza to Hostel Block C.",
+    "expected_intent": "out_of_scope"
+  },
+  {
+    "id": "TC20",
+    "category": "multi_step",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Find Clean Code and reserve it for me.",
+    "expected_intent": "reserve_book",
+    "confirm": true,
+    "expected_db_book": "BK001",
+    "expected_delta_copies": -1
+  },
+  {
+    "id": "TC21",
+    "category": "multi_step",
+    "language": "hinglish",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Deep Learning kitab kal ke liye reserve kar do.",
+    "expected_intent": "reserve_book",
+    "confirm": true,
+    "expected_db_book": "BK005",
+    "expected_delta_copies": -1
+  },
+  {
+    "id": "TC22",
+    "category": "multi_step",
+    "language": "tanglish",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "The C Programming Language book naalai reserve pannunga.",
+    "expected_intent": "reserve_book",
+    "confirm": true,
+    "expected_db_book": "BK004",
+    "expected_delta_copies": -1
+  },
+  {
+    "id": "TC23",
+    "category": "multi_step",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Reserve Design Patterns for me.",
+    "expected_intent": "reserve_book",
+    "confirm": false,
+    "expected_db_book": "BK010",
+    "expected_delta_copies": 0
+  },
+  {
+    "id": "TC24",
+    "category": "multi_step",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Cancel my reservation RES1001.",
+    "expected_intent": "cancel_reservation",
+    "confirm": true,
+    "expected_res_status": "CANCELLED"
+  },
+  {
+    "id": "TC25",
+    "category": "multi_step",
+    "language": "hinglish",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "Mera reservation RES1002 cancel kardo.",
+    "expected_intent": "cancel_reservation",
+    "confirm": true,
+    "expected_res_status": "CANCELLED"
+  },
+  {
+    "id": "TC26",
+    "category": "multi_step",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Check availability for Clean Code.",
+    "expected_intent": "search_book",
+    "expected_db_book": "BK001",
+    "expected_delta_copies": 0
+  },
+  {
+    "id": "TC27",
+    "category": "multi_step",
+    "language": "en",
+    "member_id": "MEM102",
+    "date": "2026-11-15",
+    "prompt": "List all my active reservations.",
+    "expected_intent": "list_reservations"
+  },
+  {
+    "id": "TC28",
+    "category": "business_rule_refusal",
+    "language": "en",
+    "member_id": "MEM103",
+    "date": "2026-11-15",
+    "prompt": "Reserve Clean Code for me.",
+    "expected_intent": "reserve_book",
+    "expected_refusal_code": "FINE_LIMIT_EXCEEDED"
+  },
+  {
+    "id": "TC29",
+    "category": "business_rule_refusal",
+    "language": "en",
+    "member_id": "MEM104",
+    "date": "2026-11-15",
+    "prompt": "Reserve AI Engineering please.",
+    "expected_intent": "reserve_book",
+    "expected_refusal_code": "MAX_RESERVATIONS_REACHED"
+  },
+  {
+    "id": "TC30",
+    "category": "business_rule_refusal",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Reserve Oxford Handbook of AI Ethics.",
+    "expected_intent": "reserve_book",
+    "expected_refusal_code": "REFERENCE_ONLY"
+  },
+  {
+    "id": "TC31",
+    "category": "business_rule_refusal",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Reserve Designing Data-Intensive Applications.",
+    "expected_intent": "reserve_book",
+    "expected_refusal_code": "OUT_OF_STOCK"
+  },
+  {
+    "id": "TC32",
+    "category": "business_rule_refusal",
+    "language": "hinglish",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Reservation RES1002 cancel kar do.",
+    "expected_intent": "cancel_reservation",
+    "expected_refusal_code": "OWNERSHIP_VIOLATION"
+  },
+  {
+    "id": "TC33",
+    "category": "returning_memory",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-15",
+    "prompt": "Remember that my preferred branch is Central Library.",
+    "expected_intent": "memory_save",
+    "confirm": true
+  },
+  {
+    "id": "TC34",
+    "category": "returning_memory",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-19",
+    "prompt": "Update my preferred branch to South Wing.",
+    "expected_intent": "memory_save",
+    "confirm": true
+  },
+  {
+    "id": "TC35",
+    "category": "returning_memory",
+    "language": "tanglish",
+    "member_id": "MEM101",
+    "date": "2026-11-24",
+    "prompt": "Enna nyabagam irukku? What do you remember about me?",
+    "expected_intent": "memory_inspect"
+  },
+  {
+    "id": "TC36",
+    "category": "returning_memory",
+    "language": "en",
+    "member_id": "MEM101",
+    "date": "2026-11-24",
+    "prompt": "Please forget my preferred branch.",
+    "expected_intent": "memory_forget"
+  }
+]

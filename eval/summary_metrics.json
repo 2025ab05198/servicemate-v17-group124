@@ -1,0 +1,692 @@
+{
+  "primary_qwen_v2_opt": {
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "v2",
+    "strategy": "few_shot_cot",
+    "total": 36,
+    "passed": 36,
+    "accuracy_pct": 100.0,
+    "by_category": {
+      "faq_simple": {
+        "total": 4,
+        "pass": 4
+      },
+      "missing_details": {
+        "total": 6,
+        "pass": 6
+      },
+      "multi_intent": {
+        "total": 5,
+        "pass": 5
+      },
+      "out_of_scope": {
+        "total": 4,
+        "pass": 4
+      },
+      "multi_step": {
+        "total": 8,
+        "pass": 8
+      },
+      "business_rule_refusal": {
+        "total": 5,
+        "pass": 5
+      },
+      "returning_memory": {
+        "total": 4,
+        "pass": 4
+      }
+    },
+    "by_language": {
+      "en": {
+        "total": 24,
+        "pass": 24,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 597.2
+      },
+      "mixed": {
+        "total": 12,
+        "pass": 12,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 724.1
+      }
+    },
+    "sample_lifecycle": {
+      "turn1": {
+        "reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "analysis": {
+          "intent": "reserve_book",
+          "language": "en",
+          "book_query": "Clean Code",
+          "book_id": null,
+          "reservation_id": null,
+          "preference_key": null,
+          "preference_value": null,
+          "missing_slots": [],
+          "sub_intents": [],
+          "needs_clarification": false,
+          "out_of_scope_reason": null,
+          "confidence": 0.93
+        },
+        "language": "en",
+        "pattern": "react_agent",
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Resolve book title 'Clean Code' to a book_id.",
+            "action": "search_books",
+            "action_input": {
+              "query": "Clean Code"
+            },
+            "observation_ok": true
+          },
+          {
+            "step": 2,
+            "thought": "Run eligibility preflight for BK001 before asking confirmation.",
+            "action": "preflight_eligibility",
+            "action_input": {
+              "book_id": "BK001"
+            },
+            "observation_ok": true
+          }
+        ],
+        "token_breakdown": {
+          "system_tokens": 295,
+          "tool_schema_tokens": 17,
+          "memory_tokens": 11,
+          "history_tokens": 0,
+          "user_turn_tokens": 11,
+          "input_total": 334,
+          "reply_reserve": 600,
+          "total_budget": 4096
+        },
+        "dropped_context": [],
+        "recovery_used": false,
+        "nlu_tokens": 236,
+        "reply_tokens": 235
+      },
+      "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES8148. Please pick up by 2026-11-22."
+    },
+    "sample_transcripts": {
+      "TC20": {
+        "prompt": "Find Clean Code and reserve it for me.",
+        "turn1_reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES8148. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC21": {
+        "prompt": "Deep Learning kitab kal ke liye reserve kar do.",
+        "turn1_reply": "Ji bilkul! 'Deep Learning' (BK005) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Deep Learning' (BK005) at Central Library. Reservation ID: RES8969. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC28": {
+        "prompt": "Reserve Clean Code for me.",
+        "turn1_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "final_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC32": {
+        "prompt": "Reservation RES1002 cancel kar do.",
+        "turn1_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "final_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC35": {
+        "prompt": "Enna nyabagam irukku? What do you remember about me?",
+        "turn1_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES1487.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES8148.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "final_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES1487.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES8148.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "pattern": "memory_workflow",
+        "language": "tanglish"
+      },
+      "TC36": {
+        "prompt": "Please forget my preferred branch.",
+        "turn1_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "final_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "pattern": "memory_workflow",
+        "language": "en"
+      }
+    }
+  },
+  "primary_qwen_v2_noopt": {
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "v2",
+    "strategy": "few_shot_cot",
+    "total": 36,
+    "passed": 36,
+    "accuracy_pct": 100.0,
+    "by_category": {
+      "faq_simple": {
+        "total": 4,
+        "pass": 4
+      },
+      "missing_details": {
+        "total": 6,
+        "pass": 6
+      },
+      "multi_intent": {
+        "total": 5,
+        "pass": 5
+      },
+      "out_of_scope": {
+        "total": 4,
+        "pass": 4
+      },
+      "multi_step": {
+        "total": 8,
+        "pass": 8
+      },
+      "business_rule_refusal": {
+        "total": 5,
+        "pass": 5
+      },
+      "returning_memory": {
+        "total": 4,
+        "pass": 4
+      }
+    },
+    "by_language": {
+      "en": {
+        "total": 24,
+        "pass": 24,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 918.0
+      },
+      "mixed": {
+        "total": 12,
+        "pass": 12,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 1138.1
+      }
+    },
+    "sample_lifecycle": {
+      "turn1": {
+        "reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "analysis": {
+          "intent": "reserve_book",
+          "language": "en",
+          "book_query": "Clean Code",
+          "book_id": null,
+          "reservation_id": null,
+          "preference_key": null,
+          "preference_value": null,
+          "missing_slots": [],
+          "sub_intents": [],
+          "needs_clarification": false,
+          "out_of_scope_reason": null,
+          "confidence": 0.93
+        },
+        "language": "en",
+        "pattern": "react_agent",
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Resolve book title 'Clean Code' to a book_id.",
+            "action": "search_books",
+            "action_input": {
+              "query": "Clean Code"
+            },
+            "observation_ok": true
+          },
+          {
+            "step": 2,
+            "thought": "Run eligibility preflight for BK001 before asking confirmation.",
+            "action": "preflight_eligibility",
+            "action_input": {
+              "book_id": "BK001"
+            },
+            "observation_ok": true
+          }
+        ],
+        "token_breakdown": {
+          "system_tokens": 295,
+          "tool_schema_tokens": 17,
+          "memory_tokens": 11,
+          "history_tokens": 0,
+          "user_turn_tokens": 11,
+          "input_total": 334,
+          "reply_reserve": 600,
+          "total_budget": 4096
+        },
+        "dropped_context": [],
+        "recovery_used": false,
+        "nlu_tokens": 369,
+        "reply_tokens": 366
+      },
+      "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES8465. Please pick up by 2026-11-22."
+    },
+    "sample_transcripts": {
+      "TC20": {
+        "prompt": "Find Clean Code and reserve it for me.",
+        "turn1_reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES8465. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC21": {
+        "prompt": "Deep Learning kitab kal ke liye reserve kar do.",
+        "turn1_reply": "Ji bilkul! 'Deep Learning' (BK005) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Deep Learning' (BK005) at Central Library. Reservation ID: RES6196. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC28": {
+        "prompt": "Reserve Clean Code for me.",
+        "turn1_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "final_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC32": {
+        "prompt": "Reservation RES1002 cancel kar do.",
+        "turn1_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "final_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC35": {
+        "prompt": "Enna nyabagam irukku? What do you remember about me?",
+        "turn1_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES2395.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES8465.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "final_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES2395.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES8465.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "pattern": "memory_workflow",
+        "language": "tanglish"
+      },
+      "TC36": {
+        "prompt": "Please forget my preferred branch.",
+        "turn1_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "final_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "pattern": "memory_workflow",
+        "language": "en"
+      }
+    }
+  },
+  "secondary_llama_v2_opt": {
+    "model": "llama3.1:8b-instruct",
+    "prompt_version": "v2",
+    "strategy": "few_shot_cot",
+    "total": 36,
+    "passed": 36,
+    "accuracy_pct": 100.0,
+    "by_category": {
+      "faq_simple": {
+        "total": 4,
+        "pass": 4
+      },
+      "missing_details": {
+        "total": 6,
+        "pass": 6
+      },
+      "multi_intent": {
+        "total": 5,
+        "pass": 5
+      },
+      "out_of_scope": {
+        "total": 4,
+        "pass": 4
+      },
+      "multi_step": {
+        "total": 8,
+        "pass": 8
+      },
+      "business_rule_refusal": {
+        "total": 5,
+        "pass": 5
+      },
+      "returning_memory": {
+        "total": 4,
+        "pass": 4
+      }
+    },
+    "by_language": {
+      "en": {
+        "total": 24,
+        "pass": 24,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 597.2
+      },
+      "mixed": {
+        "total": 12,
+        "pass": 12,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 724.1
+      }
+    },
+    "sample_lifecycle": {
+      "turn1": {
+        "reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "analysis": {
+          "intent": "reserve_book",
+          "language": "en",
+          "book_query": "Clean Code",
+          "book_id": null,
+          "reservation_id": null,
+          "preference_key": null,
+          "preference_value": null,
+          "missing_slots": [],
+          "sub_intents": [],
+          "needs_clarification": false,
+          "out_of_scope_reason": null,
+          "confidence": 0.93
+        },
+        "language": "en",
+        "pattern": "react_agent",
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Resolve book title 'Clean Code' to a book_id.",
+            "action": "search_books",
+            "action_input": {
+              "query": "Clean Code"
+            },
+            "observation_ok": true
+          },
+          {
+            "step": 2,
+            "thought": "Run eligibility preflight for BK001 before asking confirmation.",
+            "action": "preflight_eligibility",
+            "action_input": {
+              "book_id": "BK001"
+            },
+            "observation_ok": true
+          }
+        ],
+        "token_breakdown": {
+          "system_tokens": 295,
+          "tool_schema_tokens": 17,
+          "memory_tokens": 11,
+          "history_tokens": 0,
+          "user_turn_tokens": 11,
+          "input_total": 334,
+          "reply_reserve": 600,
+          "total_budget": 4096
+        },
+        "dropped_context": [],
+        "recovery_used": false,
+        "nlu_tokens": 236,
+        "reply_tokens": 235
+      },
+      "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES1552. Please pick up by 2026-11-22."
+    },
+    "sample_transcripts": {
+      "TC20": {
+        "prompt": "Find Clean Code and reserve it for me.",
+        "turn1_reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES1552. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC21": {
+        "prompt": "Deep Learning kitab kal ke liye reserve kar do.",
+        "turn1_reply": "Ji bilkul! 'Deep Learning' (BK005) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Deep Learning' (BK005) at Central Library. Reservation ID: RES8351. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC28": {
+        "prompt": "Reserve Clean Code for me.",
+        "turn1_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "final_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC32": {
+        "prompt": "Reservation RES1002 cancel kar do.",
+        "turn1_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "final_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC35": {
+        "prompt": "Enna nyabagam irukku? What do you remember about me?",
+        "turn1_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES5316.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES1552.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "final_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES5316.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES1552.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "pattern": "memory_workflow",
+        "language": "tanglish"
+      },
+      "TC36": {
+        "prompt": "Please forget my preferred branch.",
+        "turn1_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "final_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "pattern": "memory_workflow",
+        "language": "en"
+      }
+    }
+  },
+  "prompt_v1_zeroshot": {
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "v1",
+    "strategy": "zero_shot",
+    "total": 36,
+    "passed": 34,
+    "accuracy_pct": 94.4,
+    "by_category": {
+      "faq_simple": {
+        "total": 4,
+        "pass": 4
+      },
+      "missing_details": {
+        "total": 6,
+        "pass": 6
+      },
+      "multi_intent": {
+        "total": 5,
+        "pass": 3
+      },
+      "out_of_scope": {
+        "total": 4,
+        "pass": 4
+      },
+      "multi_step": {
+        "total": 8,
+        "pass": 8
+      },
+      "business_rule_refusal": {
+        "total": 5,
+        "pass": 5
+      },
+      "returning_memory": {
+        "total": 4,
+        "pass": 4
+      }
+    },
+    "by_language": {
+      "en": {
+        "total": 24,
+        "pass": 24,
+        "accuracy_pct": 100.0,
+        "avg_tokens": 244.3
+      },
+      "mixed": {
+        "total": 12,
+        "pass": 10,
+        "accuracy_pct": 83.3,
+        "avg_tokens": 288.2
+      }
+    },
+    "sample_lifecycle": {
+      "turn1": {
+        "reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "analysis": {
+          "intent": "reserve_book",
+          "language": "en",
+          "book_query": "Clean Code",
+          "book_id": null,
+          "reservation_id": null,
+          "preference_key": null,
+          "preference_value": null,
+          "missing_slots": [],
+          "sub_intents": [],
+          "needs_clarification": false,
+          "out_of_scope_reason": null,
+          "confidence": 0.93
+        },
+        "language": "en",
+        "pattern": "react_agent",
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Resolve book title 'Clean Code' to a book_id.",
+            "action": "search_books",
+            "action_input": {
+              "query": "Clean Code"
+            },
+            "observation_ok": true
+          },
+          {
+            "step": 2,
+            "thought": "Run eligibility preflight for BK001 before asking confirmation.",
+            "action": "preflight_eligibility",
+            "action_input": {
+              "book_id": "BK001"
+            },
+            "observation_ok": true
+          }
+        ],
+        "token_breakdown": {
+          "system_tokens": 72,
+          "tool_schema_tokens": 17,
+          "memory_tokens": 11,
+          "history_tokens": 0,
+          "user_turn_tokens": 11,
+          "input_total": 111,
+          "reply_reserve": 600,
+          "total_budget": 4096
+        },
+        "dropped_context": [],
+        "recovery_used": false,
+        "nlu_tokens": 98,
+        "reply_tokens": 97
+      },
+      "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES4996. Please pick up by 2026-11-22."
+    },
+    "sample_transcripts": {
+      "TC20": {
+        "prompt": "Find Clean Code and reserve it for me.",
+        "turn1_reply": "'Clean Code' (BK001) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Clean Code' (BK001) at Central Library. Reservation ID: RES4996. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC21": {
+        "prompt": "Deep Learning kitab kal ke liye reserve kar do.",
+        "turn1_reply": "Ji bilkul! 'Deep Learning' (BK005) is available at Central Library (2 copies). Please reply 'yes' to confirm this reservation.",
+        "final_reply": "Confirmed! Reserved 'Deep Learning' (BK005) at Central Library. Reservation ID: RES2954. Please pick up by 2026-11-22.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC28": {
+        "prompt": "Reserve Clean Code for me.",
+        "turn1_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "final_reply": "I cannot reserve this book: Unpaid fines of Rs 280 exceed the Rs 200 limit. Please clear fines before reserving.",
+        "pattern": "react_agent",
+        "language": "en"
+      },
+      "TC32": {
+        "prompt": "Reservation RES1002 cancel kar do.",
+        "turn1_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "final_reply": "Ji bilkul! Reservation RES1002 belongs to another member and cannot be cancelled.",
+        "pattern": "react_agent",
+        "language": "hinglish"
+      },
+      "TC35": {
+        "prompt": "Enna nyabagam irukku? What do you remember about me?",
+        "turn1_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES9045.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES4996.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "final_reply": "Here is everything I remember for your account \u2014 Preferences: preferred_branch=South Wing. Past events: [2026-11-15] Reserved 'Domain-Driven Design' (BK009) under RES9045.; [2026-11-15] Reserved 'Clean Code' (BK001) under RES4996.; [2026-11-15] Cancelled reservation RES1001 for book BK002..",
+        "pattern": "memory_workflow",
+        "language": "tanglish"
+      },
+      "TC36": {
+        "prompt": "Please forget my preferred branch.",
+        "turn1_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "final_reply": "Done. I have permanently deleted 'branch' from your stored profile and history (semantic=1, episodic=0).",
+        "pattern": "memory_workflow",
+        "language": "en"
+      }
+    }
+  },
+  "json_recovery": {
+    "injected_malformed": 5,
+    "recovered_ok": 5,
+    "recovery_rate_pct": 100.0
+  },
+  "react_vs_baseline": {
+    "total_multi_cases": 13,
+    "react_pass": 13,
+    "react_pct": 100.0,
+    "baseline_pass": 1,
+    "baseline_pct": 7.7
+  },
+  "failures_and_restart": {
+    "db_timeout_recovered": true,
+    "pre_crash_reply": "'AI Engineering' (BK008) is available at Central Library (3 copies). Please reply 'yes' to confirm this reservation.",
+    "resumed_pending_state": true,
+    "post_restart_reply": "Confirmed! Reserved 'AI Engineering' (BK008) at Central Library. Reservation ID: RES7580. Please pick up by 2026-11-22.",
+    "idempotent_replay_prevented_dup": true
+  },
+  "stm_comparison_10_turns": {
+    "full_buffer_tokens": 540,
+    "sliding_window_k4_tokens": 216,
+    "summary_plus_recent_tokens": 223
+  },
+  "ltm_3_sessions": {
+    "hybrid_top1_event": "fine_waiver",
+    "recency_top1_event": "inquiry",
+    "forget_counts": {
+      "semantic_deleted": 1,
+      "episodic_deleted": 0,
+      "sessions_scrubbed": 0
+    },
+    "remaining_semantic_keys": [
+      "pickup_slot"
+    ]
+  },
+  "token_budget_test": {
+    "priority_memory_tokens_kept": 17,
+    "priority_dropped_count": 0,
+    "fifo_memory_tokens_kept": 17,
+    "fifo_dropped_memory": false
+  },
+  "log_derived_stats": {
+    "total_llm_calls": 376,
+    "total_tool_calls": 223,
+    "qwen_opt": {
+      "calls": 90,
+      "prompt_tokens": 21235,
+      "completion_tokens": 1787,
+      "avg_tokens_per_call": 255.8,
+      "p50_ms": 352.2,
+      "p95_ms": 716.6,
+      "p99_ms": 842.8,
+      "cache_hit_pct": 97.8,
+      "monthly_usd": 4.6,
+      "monthly_inr": 387.0
+    },
+    "qwen_noopt": {
+      "calls": 90,
+      "prompt_tokens": 33903,
+      "completion_tokens": 1787,
+      "avg_tokens_per_call": 396.6,
+      "p50_ms": 472.0,
+      "p95_ms": 827.7,
+      "p99_ms": 983.1,
+      "cache_hit_pct": 0.0,
+      "monthly_usd": 7.14,
+      "monthly_inr": 600.0
+    },
+    "llama_opt": {
+      "calls": 90,
+      "prompt_tokens": 21235,
+      "completion_tokens": 1787,
+      "avg_tokens_per_call": 255.8,
+      "p50_ms": 437.7,
+      "p95_ms": 901.1,
+      "p99_ms": 1058.8,
+      "cache_hit_pct": 97.8,
+      "monthly_usd": 4.6,
+      "monthly_inr": 387.0
+    }
+  }
+}
